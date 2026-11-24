@@ -1,11 +1,21 @@
 public class ShortTeacher {
 
+    private final int id;
     protected final String name;
     protected final String phone;
 
     public ShortTeacher(String name, String phone) {
+        this(0, name, phone);
+    }
+
+    public ShortTeacher(int id, String name, String phone) {
+        this.id = id;
         this.name = name;
         this.phone = phone;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getName() {

@@ -5,6 +5,7 @@ import java.time.Period;
 
 public class Teacher {
 
+    private final int id;
     private String lastName;
     private String firstName;
     private String patronymic;
@@ -26,6 +27,7 @@ public class Teacher {
             String phone,
             String email
     ) {
+        id = 0;
         setLastName(lastName);
         setFirstName(firstName);
         setPatronymic(patronymic);
@@ -38,6 +40,7 @@ public class Teacher {
     }
 
     public Teacher(String line) {
+        id = 0;
         if (line == null || line.isBlank()) {
             throw new IllegalArgumentException("Пустая строка");
         }
@@ -62,6 +65,7 @@ public class Teacher {
     }
 
     public Teacher(JsonObject json) {
+        id = json.has("id") ? json.get("id").getAsBigDecimal().intValueExact() : 0;
         setLastName(json.get("last_name").getAsString());
         setFirstName(json.get("first_name").getAsString());
         setPatronymic(json.get("patronymic").getAsString());
@@ -79,6 +83,38 @@ public class Teacher {
         );
         setPhone(json.get("phone").getAsString());
         setEmail(json.get("email").getAsString());
+    }
+
+    Teacher(int id, Teacher teacher) {
+        this.id = id;
+        lastName = teacher.lastName;
+        firstName = teacher.firstName;
+        patronymic = teacher.patronymic;
+        birthDate = teacher.birthDate;
+        academicDegree = teacher.academicDegree;
+        administrativePosition = teacher.administrativePosition;
+        experienceYears = teacher.experienceYears;
+        phone = teacher.phone;
+        email = teacher.email;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public JsonObject toJson() {
+        JsonObject json = new JsonObject();
+        json.addProperty("id", id);
+        json.addProperty("last_name", lastName);
+        json.addProperty("first_name", firstName);
+        json.addProperty("patronymic", patronymic);
+        json.addProperty("birth_date", birthDate.toString());
+        json.addProperty("academic_degree", academicDegree);
+        json.addProperty("administrative_position", administrativePosition);
+        json.addProperty("experience_years", experienceYears);
+        json.addProperty("phone", phone);
+        json.addProperty("email", email);
+        return json;
     }
 
     public String getLastName() {

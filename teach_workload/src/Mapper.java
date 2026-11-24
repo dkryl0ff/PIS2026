@@ -8,6 +8,7 @@ public class Mapper {
         String shortName = createShortName(teacher);
 
         return new ShortTeacher(
+                teacher.getId(),
                 shortName,
                 teacher.getPhone()
         );
