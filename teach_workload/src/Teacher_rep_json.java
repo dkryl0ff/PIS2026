@@ -14,6 +14,7 @@ public class Teacher_rep_json extends Teacher_rep_file {
 
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    @SuppressWarnings("this-escape")
     public Teacher_rep_json(Path file) throws IOException {
         super(file);
         readAll();

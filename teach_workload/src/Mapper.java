@@ -7,16 +7,15 @@ public class Mapper {
 
         String shortName = createShortName(teacher);
 
-        return new ShortTeacher(
-                teacher.getId(),
-                shortName,
-                teacher.getPhone()
-        );
+        return new ShortTeacher(teacher.getId(), shortName, teacher.getPhone());
     }
 
     protected static String createShortName(Teacher teacher) {
-        return teacher.getLastName() + " "
-                + teacher.getFirstName().charAt(0) + "."
-                + teacher.getPatronymic().charAt(0) + ".";
+        return teacher.getLastName()
+                + " "
+                + teacher.getFirstName().charAt(0)
+                + "."
+                + teacher.getPatronymic().charAt(0)
+                + ".";
     }
 }

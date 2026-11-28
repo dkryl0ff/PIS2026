@@ -5,33 +5,31 @@ import java.time.LocalDate;
 public class App {
 
     public static void main(String[] args) {
-        Teacher teacher = new Teacher(
-                "Морозова",
-                "Елена",
-                "Викторовна",
-                LocalDate.of(1987, 11, 21),
-                "Кандидат технических наук",
-                "Доцент",
-                14,
-                "+79161234567",
-                "morozova@example.com"
-        );
+        Teacher teacher =
+                new Teacher(
+                        "Морозова",
+                        "Елена",
+                        "Викторовна",
+                        LocalDate.of(1987, 11, 21),
+                        "Кандидат технических наук",
+                        "Доцент",
+                        14,
+                        "+79161234567",
+                        "morozova@example.com");
 
         System.out.println("Основной преподаватель:");
         System.out.println(teacher.toFullString());
 
         // Те же данные получаем из строки
-        String line = "Морозова;Елена;Викторовна;1987-11-21;"
-                + "Кандидат технических наук;Доцент;14;"
-                + "+79161234567;morozova@example.com";
+        String line =
+                "Морозова;Елена;Викторовна;1987-11-21;"
+                        + "Кандидат технических наук;Доцент;14;"
+                        + "+79161234567;morozova@example.com";
 
         Teacher teacherFromLine = new Teacher(line);
 
         System.out.println();
-        System.out.println(
-                "Запись из строки совпадает: "
-                        + teacher.equals(teacherFromLine)
-        );
+        System.out.println("Запись из строки совпадает: " + teacher.equals(teacherFromLine));
 
         JsonObject json = new JsonObject();
         json.addProperty("last_name", "Орлов");
@@ -51,16 +49,10 @@ public class App {
         System.out.println(anotherTeacher.toFullString());
 
         System.out.println(
-                "Совпадает с основным преподавателем: "
-                        + teacher.equals(anotherTeacher)
-        );
+                "Совпадает с основным преподавателем: " + teacher.equals(anotherTeacher));
 
         System.out.println();
-        System.out.println(
-                "Текущие контакты: "
-                        + teacher.getPhone() + ", "
-                        + teacher.getEmail()
-        );
+        System.out.println("Текущие контакты: " + teacher.getPhone() + ", " + teacher.getEmail());
 
         teacher.setEmail("e.morozova@example.com");
         teacher.setAdministrativePosition("Заведующий кафедрой");
@@ -69,10 +61,7 @@ public class App {
         System.out.println(teacher.toFullString());
 
         System.out.println();
-        System.out.println(
-                "Проверка телефона: "
-                        + Teacher.isValidPhone(teacher.getPhone())
-        );
+        System.out.println("Проверка телефона: " + Teacher.isValidPhone(teacher.getPhone()));
 
         Mapper mapper = new Mapper();
         ShortTeacher shortTeacher = mapper.toShortTeacher(teacher);
@@ -82,9 +71,6 @@ public class App {
         System.out.println(shortTeacher.toShortString());
 
         System.out.println(
-                "Контакт для связи с "
-                        + shortTeacher.getName() + ": "
-                        + shortTeacher.getPhone()
-        );
+                "Контакт для связи с " + shortTeacher.getName() + ": " + shortTeacher.getPhone());
     }
 }

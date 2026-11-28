@@ -1,5 +1,6 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+
 import org.snakeyaml.engine.v2.api.Dump;
 import org.snakeyaml.engine.v2.api.DumpSettings;
 import org.snakeyaml.engine.v2.api.Load;
@@ -17,13 +18,12 @@ import java.util.Map;
 
 public class Teacher_rep_yaml extends Teacher_rep_file {
 
-    private static final LoadSettings LOAD_SETTINGS = LoadSettings.builder()
-            .setSchema(new JsonSchema())
-            .build();
-    private static final DumpSettings DUMP_SETTINGS = DumpSettings.builder()
-            .setDefaultFlowStyle(FlowStyle.BLOCK)
-            .build();
+    private static final LoadSettings LOAD_SETTINGS =
+            LoadSettings.builder().setSchema(new JsonSchema()).build();
+    private static final DumpSettings DUMP_SETTINGS =
+            DumpSettings.builder().setDefaultFlowStyle(FlowStyle.BLOCK).build();
 
+    @SuppressWarnings("this-escape")
     public Teacher_rep_yaml(Path file) throws IOException {
         super(file);
         readAll();
@@ -44,7 +44,6 @@ public class Teacher_rep_yaml extends Teacher_rep_file {
         }
         return teachers;
     }
-
 
     private Teacher readTeacher(Object record) {
         if (!(record instanceof Map<?, ?> fields)) {

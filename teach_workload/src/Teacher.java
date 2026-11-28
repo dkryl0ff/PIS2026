@@ -3,6 +3,7 @@ import com.google.gson.JsonObject;
 import java.time.LocalDate;
 import java.time.Period;
 
+@SuppressWarnings("this-escape") // Конструкторы используют общую проверку через сеттеры.
 public class Teacher {
 
     private final int id;
@@ -25,8 +26,7 @@ public class Teacher {
             String administrativePosition,
             int experienceYears,
             String phone,
-            String email
-    ) {
+            String email) {
         id = 0;
         setLastName(lastName);
         setFirstName(firstName);
@@ -48,9 +48,7 @@ public class Teacher {
         String[] fields = line.split(";", -1);
 
         if (fields.length != 9) {
-            throw new IllegalArgumentException(
-                    "Ожидалось 9 полей, получено: " + fields.length
-            );
+            throw new IllegalArgumentException("Ожидалось 9 полей, получено: " + fields.length);
         }
 
         setLastName(fields[0].trim());
@@ -69,18 +67,10 @@ public class Teacher {
         setLastName(json.get("last_name").getAsString());
         setFirstName(json.get("first_name").getAsString());
         setPatronymic(json.get("patronymic").getAsString());
-        setBirthDate(
-                LocalDate.parse(json.get("birth_date").getAsString())
-        );
+        setBirthDate(LocalDate.parse(json.get("birth_date").getAsString()));
         setAcademicDegree(json.get("academic_degree").getAsString());
-        setAdministrativePosition(
-                json.get("administrative_position").getAsString()
-        );
-        setExperienceYears(
-                json.get("experience_years")
-                        .getAsBigDecimal()
-                        .intValueExact()
-        );
+        setAdministrativePosition(json.get("administrative_position").getAsString());
+        setExperienceYears(json.get("experience_years").getAsBigDecimal().intValueExact());
         setPhone(json.get("phone").getAsString());
         setEmail(json.get("email").getAsString());
     }
@@ -123,9 +113,7 @@ public class Teacher {
 
     public void setLastName(String lastName) {
         if (!isValidName(lastName)) {
-            throw new IllegalArgumentException(
-                    "Некорректная фамилия: " + lastName
-            );
+            throw new IllegalArgumentException("Некорректная фамилия: " + lastName);
         }
 
         this.lastName = lastName.trim();
@@ -137,9 +125,7 @@ public class Teacher {
 
     public void setFirstName(String firstName) {
         if (!isValidName(firstName)) {
-            throw new IllegalArgumentException(
-                    "Некорректное имя: " + firstName
-            );
+            throw new IllegalArgumentException("Некорректное имя: " + firstName);
         }
 
         this.firstName = firstName.trim();
@@ -151,9 +137,7 @@ public class Teacher {
 
     public void setPatronymic(String patronymic) {
         if (!isValidName(patronymic)) {
-            throw new IllegalArgumentException(
-                    "Некорректное отчество: " + patronymic
-            );
+            throw new IllegalArgumentException("Некорректное отчество: " + patronymic);
         }
 
         this.patronymic = patronymic.trim();
@@ -165,15 +149,11 @@ public class Teacher {
 
     public void setBirthDate(LocalDate birthDate) {
         if (!isValidBirthDate(birthDate)) {
-            throw new IllegalArgumentException(
-                    "Некорректная дата рождения: " + birthDate
-            );
+            throw new IllegalArgumentException("Некорректная дата рождения: " + birthDate);
         }
 
         if (!isValidExperienceYears(experienceYears, birthDate)) {
-            throw new IllegalArgumentException(
-                    "Дата рождения несовместима с текущим стажем"
-            );
+            throw new IllegalArgumentException("Дата рождения несовместима с текущим стажем");
         }
 
         this.birthDate = birthDate;
@@ -185,9 +165,7 @@ public class Teacher {
 
     public void setAcademicDegree(String academicDegree) {
         if (!isValidText(academicDegree)) {
-            throw new IllegalArgumentException(
-                    "Некорректная учёная степень: " + academicDegree
-            );
+            throw new IllegalArgumentException("Некорректная учёная степень: " + academicDegree);
         }
 
         this.academicDegree = academicDegree.trim();
@@ -197,14 +175,10 @@ public class Teacher {
         return administrativePosition;
     }
 
-    public void setAdministrativePosition(
-            String administrativePosition
-    ) {
+    public void setAdministrativePosition(String administrativePosition) {
         if (!isValidText(administrativePosition)) {
             throw new IllegalArgumentException(
-                    "Некорректная административная должность: "
-                            + administrativePosition
-            );
+                    "Некорректная административная должность: " + administrativePosition);
         }
 
         this.administrativePosition = administrativePosition.trim();
@@ -217,9 +191,7 @@ public class Teacher {
     public void setExperienceYears(int experienceYears) {
         if (!isValidExperienceYears(experienceYears, birthDate)) {
             throw new IllegalArgumentException(
-                    "Стаж должен быть неотрицательным "
-                            + "и не превышать возраст"
-            );
+                    "Стаж должен быть неотрицательным " + "и не превышать возраст");
         }
 
         this.experienceYears = experienceYears;
@@ -231,9 +203,7 @@ public class Teacher {
 
     public void setPhone(String phone) {
         if (!isValidPhone(phone)) {
-            throw new IllegalArgumentException(
-                    "Некорректный телефон: " + phone
-            );
+            throw new IllegalArgumentException("Некорректный телефон: " + phone);
         }
 
         this.phone = phone.trim();
@@ -245,9 +215,7 @@ public class Teacher {
 
     public void setEmail(String email) {
         if (!isValidEmail(email)) {
-            throw new IllegalArgumentException(
-                    "Некорректный email: " + email
-            );
+            throw new IllegalArgumentException("Некорректный email: " + email);
         }
 
         this.email = email.trim();
@@ -266,29 +234,21 @@ public class Teacher {
     }
 
     public static boolean isValidBirthDate(LocalDate birthDate) {
-        return birthDate != null
-                && birthDate.isBefore(LocalDate.now());
+        return birthDate != null && birthDate.isBefore(LocalDate.now());
     }
 
     public static boolean isValidText(String value) {
         return value != null
                 && value.trim().length() <= 150
-                && value.codePoints()
-                        .noneMatch(Character::isISOControl);
+                && value.codePoints().noneMatch(Character::isISOControl);
     }
 
-    public static boolean isValidExperienceYears(
-            int experienceYears,
-            LocalDate birthDate
-    ) {
+    public static boolean isValidExperienceYears(int experienceYears, LocalDate birthDate) {
         if (!isValidBirthDate(birthDate)) {
             return false;
         }
 
-        int age = Period.between(
-                birthDate,
-                LocalDate.now()
-        ).getYears();
+        int age = Period.between(birthDate, LocalDate.now()).getYears();
 
         return experienceYears >= 0 && experienceYears <= age;
     }
@@ -308,45 +268,50 @@ public class Teacher {
 
         String trimmed = email.trim();
 
-        return trimmed.length() <= 254
-                && trimmed.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+");
+        return trimmed.length() <= 254 && trimmed.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+");
     }
 
     public String toFullString() {
         return "Преподаватель: "
-                + lastName + " "
-                + firstName + " "
+                + lastName
+                + " "
+                + firstName
+                + " "
                 + patronymic
-                + ", дата рождения: " + birthDate
-                + ", учёная степень: " + academicDegree
+                + ", дата рождения: "
+                + birthDate
+                + ", учёная степень: "
+                + academicDegree
                 + ", административная должность: "
                 + administrativePosition
-                + ", стаж: " + experienceYears
-                + ", телефон: " + phone
-                + ", email: " + email;
+                + ", стаж: "
+                + experienceYears
+                + ", телефон: "
+                + phone
+                + ", email: "
+                + email;
     }
 
     public String toShortString() {
-        return Mapper.createShortName(this)
-                + ", телефон: " + phone;
+        return Mapper.createShortName(this) + ", телефон: " + phone;
     }
 
     @Override
-public boolean equals(Object obj) {
-    if (this == obj) {
-        return true;
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Teacher other = (Teacher) obj;
+        return phone.equals(other.phone);
     }
 
-    if (obj == null || getClass() != obj.getClass()) {
-        return false;
+    @Override
+    public int hashCode() {
+        return phone.hashCode();
     }
-
-    Teacher other = (Teacher) obj;
-    return phone.equals(other.phone);
-}
-
-@Override
-public int hashCode() {
-    return phone.hashCode();
-}
 }
