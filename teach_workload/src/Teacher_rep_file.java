@@ -1,34 +1,28 @@
 import java.io.IOException;
-import java.io.Reader;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
+import java.io.UncheckedIOException;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 
-public abstract class Teacher_rep_file implements TeacherRepository {
+public class Teacher_rep_file implements TeacherRepository {
 
-    private final Path file;
+    private final TeacherSerializer serializer;
     private final Mapper mapper = new Mapper();
     private List<Teacher> teachers = new ArrayList<>();
     private int lastId;
 
-    protected Teacher_rep_file(Path file) {
-        this.file = file.toAbsolutePath();
+    public Teacher_rep_file(TeacherSerializer serializer) throws IOException {
+        this.serializer = Objects.requireNonNull(serializer);
+        readAll();
     }
 
     public final void readAll() throws IOException {
-        List<Teacher> loadedTeachers = new ArrayList<>();
-        if (!Files.notExists(file)) {
-            try (Reader reader = Files.newBufferedReader(file)) {
-                loadedTeachers = readTeachers(reader);
-            }
-        }
+        List<Teacher> loadedTeachers = new ArrayList<>(serializer.readAll());
 
         Set<Integer> ids = new HashSet<>();
         int maxId = lastId;
@@ -45,23 +39,17 @@ public abstract class Teacher_rep_file implements TeacherRepository {
     }
 
     public final void writeAll() throws IOException {
-        String content = serializeTeachers(teachers);
-        Path temporaryFile = Files.createTempFile(file.getParent(), "teachers-", ".tmp");
-        try {
-            Files.writeString(temporaryFile, content);
-            Files.move(
-                    temporaryFile,
-                    file,
-                    StandardCopyOption.ATOMIC_MOVE,
-                    StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            Files.deleteIfExists(temporaryFile);
-        }
+        serializer.writeAll(teachers);
     }
 
-    protected abstract List<Teacher> readTeachers(Reader reader);
-
-    protected abstract String serializeTeachers(List<Teacher> teachers);
+    private void save(List<Teacher> updated) {
+        try {
+            serializer.writeAll(updated);
+        } catch (IOException exception) {
+            throw new UncheckedIOException("Не удалось сохранить преподавателей", exception);
+        }
+        teachers = updated;
+    }
 
     @Override
     public Teacher getById(int id) {
@@ -71,39 +59,6 @@ public abstract class Teacher_rep_file implements TeacherRepository {
 
     @Override
     public List<ShortTeacher> get_k_n_short_list(int k, int n) {
-        return toShortPage(teachers, k, n);
-    }
-
-    @Override
-    public List<ShortTeacher> get_k_n_short_list(
-            int k, int n, int minExperienceYears, String sortBy) {
-        TeacherRepository.validateSelection(minExperienceYears, sortBy);
-        List<Teacher> selected = new ArrayList<>();
-        for (Teacher teacher : teachers) {
-            if (teacher.getExperienceYears() >= minExperienceYears) {
-                selected.add(teacher);
-            }
-        }
-
-        Comparator<Teacher> order =
-                switch (sortBy) {
-                    case SORT_BY_ID -> Comparator.comparingInt(Teacher::getId);
-                    case SORT_BY_LAST_NAME ->
-                            Comparator.comparing(Teacher::getLastName, russianCollator())
-                                    .thenComparingInt(Teacher::getId);
-                    case SORT_BY_EXPERIENCE_DESC ->
-                            Comparator.comparingInt(Teacher::getExperienceYears)
-                                    .reversed()
-                                    .thenComparingInt(Teacher::getId);
-                    default ->
-                            throw new IllegalArgumentException(
-                                    "Неизвестный способ сортировки: " + sortBy);
-                };
-        selected.sort(order);
-        return toShortPage(selected, k, n);
-    }
-
-    private List<ShortTeacher> toShortPage(List<Teacher> source, int k, int n) {
         if (k < 1 || n < 1) {
             throw new IllegalArgumentException(
                     "Номер страницы и её размер должны быть положительными");
@@ -111,13 +66,13 @@ public abstract class Teacher_rep_file implements TeacherRepository {
 
         List<ShortTeacher> result = new ArrayList<>();
         long start = (long) (k - 1) * n;
-        if (start >= source.size()) {
+        if (start >= teachers.size()) {
             return result;
         }
 
-        int end = (int) Math.min(start + n, source.size());
+        int end = (int) Math.min(start + n, teachers.size());
         for (int i = (int) start; i < end; i++) {
-            result.add(mapper.toShortTeacher(source.get(i)));
+            result.add(mapper.toShortTeacher(teachers.get(i)));
         }
         return result;
     }
@@ -133,7 +88,9 @@ public abstract class Teacher_rep_file implements TeacherRepository {
     @Override
     public int add(Teacher teacher) {
         int id = Math.incrementExact(lastId);
-        teachers.add(new Teacher(id, teacher));
+        List<Teacher> updated = new ArrayList<>(teachers);
+        updated.add(new Teacher(id, teacher));
+        save(updated);
         lastId = id;
         return id;
     }
@@ -144,7 +101,9 @@ public abstract class Teacher_rep_file implements TeacherRepository {
         if (index == -1) {
             return false;
         }
-        teachers.set(index, new Teacher(id, teacher));
+        List<Teacher> updated = new ArrayList<>(teachers);
+        updated.set(index, new Teacher(id, teacher));
+        save(updated);
         return true;
     }
 
@@ -154,7 +113,9 @@ public abstract class Teacher_rep_file implements TeacherRepository {
         if (index == -1) {
             return false;
         }
-        teachers.remove(index);
+        List<Teacher> updated = new ArrayList<>(teachers);
+        updated.remove(index);
+        save(updated);
         return true;
     }
 
@@ -164,15 +125,8 @@ public abstract class Teacher_rep_file implements TeacherRepository {
     }
 
     @Override
-    public int get_count(int minExperienceYears, String sortBy) {
-        TeacherRepository.validateSelection(minExperienceYears, sortBy);
-        int count = 0;
-        for (Teacher teacher : teachers) {
-            if (teacher.getExperienceYears() >= minExperienceYears) {
-                count++;
-            }
-        }
-        return count;
+    public List<Teacher> getAll() {
+        return List.copyOf(teachers);
     }
 
     private int findIndex(int id) {

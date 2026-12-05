@@ -26,36 +26,27 @@ public class Teacher_rep_DB {
     }
 
     public List<ShortTeacher> get_k_n_short_list(int k, int n) throws SQLException {
-        return get_k_n_short_list(k, n, 0, TeacherRepository.SORT_BY_ID);
-    }
-
-    public List<ShortTeacher> get_k_n_short_list(
-            int k, int n, int minExperienceYears, String sortBy) throws SQLException {
         if (k < 1 || n < 1) {
             throw new IllegalArgumentException(
                     "Номер страницы и её размер должны быть положительными");
         }
-        TeacherRepository.validateSelection(minExperienceYears, sortBy);
-
-        String orderBy =
-                switch (sortBy) {
-                    case TeacherRepository.SORT_BY_ID -> "id";
-                    case TeacherRepository.SORT_BY_LAST_NAME -> "last_name, id";
-                    case TeacherRepository.SORT_BY_EXPERIENCE_DESC -> "experience_years DESC, id";
-                    default ->
-                            throw new IllegalArgumentException(
-                                    "Неизвестный способ сортировки: " + sortBy);
-                };
-        String sql =
-                "SELECT * FROM teacher WHERE experience_years >= ? ORDER BY "
-                        + orderBy
-                        + " LIMIT ? OFFSET ?";
+        String sql = "SELECT * FROM teacher ORDER BY id LIMIT ? OFFSET ?";
         long offset = (long) (k - 1) * n;
         List<ShortTeacher> teachers = new ArrayList<>();
-        try (ResultSet rows =
-                database.query(url, user, password, sql, minExperienceYears, n, offset)) {
+        try (ResultSet rows = database.query(url, user, password, sql, n, offset)) {
             while (rows.next()) {
                 teachers.add(mapper.toShortTeacher(readTeacher(rows)));
+            }
+        }
+        return teachers;
+    }
+
+    public List<Teacher> getAll() throws SQLException {
+        String sql = "SELECT * FROM teacher ORDER BY id";
+        List<Teacher> teachers = new ArrayList<>();
+        try (ResultSet rows = database.query(url, user, password, sql)) {
+            while (rows.next()) {
+                teachers.add(readTeacher(rows));
             }
         }
         return teachers;
@@ -100,13 +91,8 @@ public class Teacher_rep_DB {
     }
 
     public int get_count() throws SQLException {
-        return get_count(0, TeacherRepository.SORT_BY_ID);
-    }
-
-    public int get_count(int minExperienceYears, String sortBy) throws SQLException {
-        TeacherRepository.validateSelection(minExperienceYears, sortBy);
-        String sql = "SELECT COUNT(*) FROM teacher WHERE experience_years >= ?";
-        try (ResultSet rows = database.query(url, user, password, sql, minExperienceYears)) {
+        String sql = "SELECT COUNT(*) FROM teacher";
+        try (ResultSet rows = database.query(url, user, password, sql)) {
             rows.next();
             return rows.getInt(1);
         }

@@ -14,14 +14,13 @@ public class TeacherDbAdapter implements TeacherRepository {
     }
 
     @Override
-    public List<ShortTeacher> get_k_n_short_list(int k, int n) {
-        return execute(() -> repository.get_k_n_short_list(k, n));
+    public List<Teacher> getAll() {
+        return execute(repository::getAll);
     }
 
     @Override
-    public List<ShortTeacher> get_k_n_short_list(
-            int k, int n, int minExperienceYears, String sortBy) {
-        return execute(() -> repository.get_k_n_short_list(k, n, minExperienceYears, sortBy));
+    public List<ShortTeacher> get_k_n_short_list(int k, int n) {
+        return execute(() -> repository.get_k_n_short_list(k, n));
     }
 
     @Override
@@ -42,11 +41,6 @@ public class TeacherDbAdapter implements TeacherRepository {
     @Override
     public int get_count() {
         return execute(repository::get_count);
-    }
-
-    @Override
-    public int get_count(int minExperienceYears, String sortBy) {
-        return execute(() -> repository.get_count(minExperienceYears, sortBy));
     }
 
     private static <T> T execute(DatabaseOperation<T> operation) {

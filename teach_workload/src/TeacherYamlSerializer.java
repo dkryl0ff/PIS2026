@@ -10,29 +10,36 @@ import org.snakeyaml.engine.v2.schema.JsonSchema;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Teacher_rep_yaml extends Teacher_rep_file {
+public class TeacherYamlSerializer implements TeacherSerializer {
 
     private static final LoadSettings LOAD_SETTINGS =
             LoadSettings.builder().setSchema(new JsonSchema()).build();
     private static final DumpSettings DUMP_SETTINGS =
             DumpSettings.builder().setDefaultFlowStyle(FlowStyle.BLOCK).build();
 
-    @SuppressWarnings("this-escape")
-    public Teacher_rep_yaml(Path file) throws IOException {
-        super(file);
-        readAll();
+    private final Path file;
+
+    public TeacherYamlSerializer(Path file) {
+        this.file = file.toAbsolutePath();
     }
 
     @Override
-    protected List<Teacher> readTeachers(Reader reader) {
+    public List<Teacher> readAll() throws IOException {
         List<Teacher> teachers = new ArrayList<>();
-        Object data = new Load(LOAD_SETTINGS).loadFromReader(reader);
+        if (Files.notExists(file)) {
+            return teachers;
+        }
+        Object data;
+        try (Reader reader = Files.newBufferedReader(file)) {
+            data = new Load(LOAD_SETTINGS).loadFromReader(reader);
+        }
         if (data == null) {
             return teachers;
         }
@@ -65,7 +72,7 @@ public class Teacher_rep_yaml extends Teacher_rep_file {
     }
 
     @Override
-    protected String serializeTeachers(List<Teacher> teachers) {
+    public void writeAll(List<Teacher> teachers) throws IOException {
         List<Map<String, Object>> records = new ArrayList<>();
         for (Teacher teacher : teachers) {
             Map<String, Object> fields = new LinkedHashMap<>();
@@ -79,6 +86,6 @@ public class Teacher_rep_yaml extends Teacher_rep_file {
             }
             records.add(fields);
         }
-        return new Dump(DUMP_SETTINGS).dumpToString(records);
+        TeacherSerializer.writeText(file, new Dump(DUMP_SETTINGS).dumpToString(records));
     }
 }
