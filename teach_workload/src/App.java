@@ -1,10 +1,20 @@
 import com.google.gson.JsonObject;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.Scanner;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class App {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
+        if (args.length > 0 && "db".equals(args[0])) {
+            runDatabaseDemo(args.length > 1 && "--pause".equals(args[1]));
+            return;
+        }
+
         Teacher teacher =
                 new Teacher(
                         "Морозова",
@@ -16,6 +26,11 @@ public class App {
                         14,
                         "+79161234567",
                         "morozova@example.com");
+
+        if (args.length > 0 && "files".equals(args[0])) {
+            runFilesDemo(teacher);
+            return;
+        }
 
         System.out.println("Основной преподаватель:");
         System.out.println(teacher.toFullString());
@@ -72,5 +87,86 @@ public class App {
 
         System.out.println(
                 "Контакт для связи с " + shortTeacher.getName() + ": " + shortTeacher.getPhone());
+    }
+
+    private static void runFilesDemo(Teacher teacher) throws IOException {
+        Path folder =
+                Files.createTempDirectory(Path.of("."), "demo-teachers-")
+                        .toAbsolutePath()
+                        .normalize();
+        Path jsonFile = folder.resolve("teachers.json");
+        Path yamlFile = folder.resolve("teachers.yaml");
+
+        runFileDemo(jsonFile, new TeacherJsonSerializer(jsonFile), teacher);
+        runFileDemo(yamlFile, new TeacherYamlSerializer(yamlFile), teacher);
+    }
+
+    private static void runFileDemo(Path file, TeacherSerializer serializer, Teacher teacher)
+            throws IOException {
+        Teacher_rep_file repository = new Teacher_rep_file(serializer);
+        int id = repository.add(teacher);
+        repository.readAll();
+
+        System.out.println("Файл: " + file);
+        System.out.println("Добавлен преподаватель с ID " + id);
+        System.out.println("Записей после чтения файла: " + repository.get_count());
+        System.out.println(repository.getById(id).toFullString());
+        System.out.println();
+    }
+
+    private static void runDatabaseDemo(boolean pause) {
+        String password = System.getenv("PIS_DB_PASSWORD");
+        if (password == null) {
+            throw new IllegalStateException("Задай PIS_DB_PASSWORD перед запуском");
+        }
+        String url =
+                System.getenv()
+                        .getOrDefault(
+                                "PIS_DB_URL", "jdbc:postgresql://127.0.0.1:5432/teach_workload");
+        String user = System.getenv().getOrDefault("PIS_DB_USER", "postgres");
+        TeacherRepository repository =
+                new TeacherDbAdapter(new Teacher_rep_DB(url, user, password));
+
+        String phone = "+7916" + ThreadLocalRandom.current().nextInt(1_000_000, 10_000_000);
+        Teacher teacher =
+                new Teacher(
+                        "Смирнов",
+                        "Иван",
+                        "Иванович",
+                        LocalDate.of(1980, 1, 1),
+                        "",
+                        "Доцент",
+                        14,
+                        phone,
+                        "db-demo@example.com");
+
+        System.out.println("Записей до проверки: " + repository.get_count());
+        int id = repository.add(teacher);
+        try {
+            System.out.println("Добавлен преподаватель с ID " + id);
+            System.out.println("Поиск по ID: " + repository.getById(id).toFullString());
+            System.out.println("Записей после добавления: " + repository.get_count());
+
+            System.out.println("Первая страница:");
+            for (ShortTeacher item : repository.get_k_n_short_list(1, 5)) {
+                System.out.println(item.getId() + " " + item.toShortString());
+            }
+
+            teacher.setLastName("Соколов");
+            System.out.println("Замена: " + repository.replaceById(id, teacher));
+            System.out.println("Фамилия после замены: " + repository.getById(id).getLastName());
+
+            if (pause) {
+                System.out.println("Проверь в pgAdmin запись с ID " + id + " и нажми Enter.");
+                try (Scanner input = new Scanner(System.in)) {
+                    if (input.hasNextLine()) {
+                        input.nextLine();
+                    }
+                }
+            }
+        } finally {
+            System.out.println("Удаление тестовой записи: " + repository.deleteById(id));
+        }
+        System.out.println("Поиск после удаления: " + repository.getById(id));
     }
 }

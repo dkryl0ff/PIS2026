@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" version="24.7.17" type="device">
   <diagram id="workload-er" name="ER — Распределение учебной нагрузки">
     <mxGraphModel dx="1670" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1670" pageHeight="650" math="0" shadow="0">
@@ -245,7 +244,7 @@
         <mxCell id="assignment-4-2" value="FK" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#9673A6;fontColor=#222222;fontFamily=Arial;fontSize=17;fillColor=#FFFFFF;align=center;fontStyle=1;" vertex="1" parent="assignment">
           <mxGeometry x="370" y="168" width="60" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="teacher-assignment" value="" edge="1" parent="1" source="teacher-1-2" target="assignment-2-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#444444;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+        <mxCell id="teacher-assignment" value="1:N" edge="1" parent="1" source="teacher-1-2" target="assignment-2-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#444444;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#17223B;labelBackgroundColor=#FFFFFF;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="610" y="128" />
@@ -253,7 +252,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="subject-assignment" value="" edge="1" parent="1" source="subject-1-0" target="assignment-3-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#444444;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;">
+        <mxCell id="subject-assignment" value="1:N" edge="1" parent="1" source="subject-1-0" target="assignment-3-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#444444;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#17223B;labelBackgroundColor=#FFFFFF;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1135" y="128" />
@@ -261,7 +260,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="group-assignment" value="" edge="1" parent="1" source="group-1-0" target="assignment-4-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#444444;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;">
+        <mxCell id="group-assignment" value="1:N" edge="1" parent="1" source="group-1-0" target="assignment-4-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#444444;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#17223B;labelBackgroundColor=#FFFFFF;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1135" y="478" />

@@ -1,0 +1,564 @@
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="teacher-classes" name="Пункт 3 · Текущая версия">
+    <mxGraphModel dx="3700" dy="1925" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3700" pageHeight="1925" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="teacher" value="" vertex="1" parent="1" style="group;">
+          <mxGeometry x="60" y="425" width="1100" height="1262" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-title" value="Teacher" vertex="1" parent="teacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;fillColor=#EDE8FC;align=center;fontStyle=1;fontSize=23;">
+          <mxGeometry x="0" y="0" width="1100" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes" value="" vertex="1" parent="teacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="52" width="1100" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-added-9" value="- id: int {readOnly}" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="62" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-0" value="- lastName: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="88" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-1" value="- firstName: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="114" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-2" value="- patronymic: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="140" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-3" value="- birthDate: LocalDate" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="166" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-4" value="- academicDegree: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="192" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-5" value="- administrativePosition: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="218" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-6" value="- experienceYears: int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="244" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-7" value="- phone: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="270" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-8" value="- email: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="296" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations" value="" vertex="1" parent="teacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="332" width="1100" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-0" value="+ Teacher(lastName: String, firstName: String, patronymic: String, birthDate: LocalDate, academicDegree: String," vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="342" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-1" value="administrativePosition: String, experienceYears: int, phone: String, email: String)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="368" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-2" value="+ Teacher(line: String)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="394" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-3" value="+ Teacher(json: JsonObject)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="420" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-31" value="~ Teacher(id: int, teacher: Teacher)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="446" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-32" value="+ getId(): int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="472" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-33" value="+ toJson(): JsonObject" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="498" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-4" value="+ getLastName(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="524" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-5" value="+ setLastName(lastName: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="550" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-6" value="+ getFirstName(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="576" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-7" value="+ setFirstName(firstName: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="602" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-8" value="+ getPatronymic(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="628" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-9" value="+ setPatronymic(patronymic: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="654" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-10" value="+ getBirthDate(): LocalDate" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="680" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-11" value="+ setBirthDate(birthDate: LocalDate): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="706" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-12" value="+ getAcademicDegree(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="732" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-13" value="+ setAcademicDegree(academicDegree: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="758" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-14" value="+ getAdministrativePosition(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="784" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-15" value="+ setAdministrativePosition(administrativePosition: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="810" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-16" value="+ getExperienceYears(): int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="836" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-17" value="+ setExperienceYears(experienceYears: int): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="862" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-18" value="+ getPhone(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="888" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-19" value="+ setPhone(phone: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="914" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-20" value="+ getEmail(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="940" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-21" value="+ setEmail(email: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="966" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-22" value="&lt;u&gt;+ isValidName(value: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="992" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-23" value="&lt;u&gt;+ isValidBirthDate(birthDate: LocalDate): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1018" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-24" value="&lt;u&gt;+ isValidText(value: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1044" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-25" value="&lt;u&gt;+ isValidExperienceYears(experienceYears: int, birthDate: LocalDate): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1070" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-26" value="&lt;u&gt;+ isValidPhone(phone: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1096" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-27" value="&lt;u&gt;+ isValidEmail(email: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1122" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-28" value="+ toFullString(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1148" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-29" value="+ toShortString(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1174" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-30" value="+ equals(obj: Object): boolean" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1200" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-34" value="+ hashCode(): int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1226" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher" value="" vertex="1" parent="1" style="group;">
+          <mxGeometry x="1410" y="955" width="720" height="326" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-title" value="ShortTeacher" vertex="1" parent="shortteacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;fillColor=#EDE8FC;align=center;fontStyle=1;fontSize=23;">
+          <mxGeometry x="0" y="0" width="720" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes" value="" vertex="1" parent="shortteacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="52" width="720" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes-added-2" value="- id: int {readOnly}" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="62" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes-0" value="# name: String {readOnly}" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="88" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes-1" value="# phone: String {readOnly}" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="114" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations" value="" vertex="1" parent="shortteacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="150" width="720" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-0" value="+ ShortTeacher(name: String, phone: String)" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="160" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-added-4" value="+ ShortTeacher(id: int, name: String, phone: String)" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="186" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-added-5" value="+ getId(): int" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="212" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-1" value="+ getName(): String" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="238" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-2" value="+ getPhone(): String" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="264" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-3" value="+ toShortString(): String" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="290" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper" value="" vertex="1" parent="1" style="group;">
+          <mxGeometry x="620" y="125" width="850" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-title" value="Mapper" vertex="1" parent="mapper" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;fillColor=#EDE8FC;align=center;fontStyle=1;fontSize=23;">
+          <mxGeometry x="0" y="0" width="850" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-attributes" value="" vertex="1" parent="mapper" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="52" width="850" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-operations" value="" vertex="1" parent="mapper" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="88" width="850" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-operations-1" value="+ toShortTeacher(teacher: Teacher): ShortTeacher" vertex="1" parent="mapper" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="111.0" width="822" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-operations-2" value="&lt;u&gt;# createShortName(teacher: Teacher): String&lt;/u&gt;" vertex="1" parent="mapper" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="137.0" width="822" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-uses-teacher" edge="1" parent="1" source="mapper" target="teacher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 4;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;startArrow=none;exitX=0.25;exitY=1;entryX=0.65;entryY=0;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="832.5" y="375" />
+              <mxPoint x="775.0" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="teacher-uses-mapper" edge="1" parent="1" source="teacher" target="mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 4;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.15;entryX=0.8;entryY=1;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="594.8" />
+              <mxPoint x="1240" y="375" />
+              <mxPoint x="1300.0" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mapper-creates-short" edge="1" parent="1" source="mapper" target="shortteacher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 4;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.6;entryX=0.5;entryY=0;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="236.60000000000002" />
+              <mxPoint x="1720" y="895" />
+              <mxPoint x="1770.0" y="895" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="file" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Teacher_rep_file&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- serializer: TeacherSerializer&lt;br&gt;- mapper: Mapper&lt;br&gt;- teachers: List&amp;lt;Teacher&amp;gt;&lt;br&gt;- lastId: int&lt;hr&gt;+ Teacher_rep_file(serializer: TeacherSerializer)&lt;br&gt;+ readAll(): void&lt;br&gt;+ writeAll(): void&lt;br&gt;+ getById(id: int): Teacher&lt;br&gt;+ getAll(): List&amp;lt;Teacher&amp;gt;&lt;br&gt;+ get_k_n_short_list(k: int, n: int): List&amp;lt;ShortTeacher&amp;gt;&lt;br&gt;+ sortByLastName(): void&lt;br&gt;+ add(teacher: Teacher): int&lt;br&gt;+ replaceById(id: int, teacher: Teacher): boolean&lt;br&gt;+ deleteById(id: int): boolean&lt;br&gt;+ get_count(): int&lt;br&gt;- findIndex(id: int): int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;" vertex="1" parent="1">
+          <mxGeometry x="2480" y="515" width="760" height="585" as="geometry" />
+        </mxCell>
+        <mxCell id="repository-teachers" edge="1" parent="1" source="file" target="teacher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;exitX=0;exitY=0.84;entryX=1;entryY=0.8;dashed=0;startArrow=none;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2170" y="977" />
+              <mxPoint x="2170" y="1435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repository-teachers-count" value="0..*" vertex="1" connectable="0" parent="repository-teachers" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="0.9" y="16" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repository-mapper" edge="1" parent="1" source="file" target="mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=2;startArrow=diamond;startFill=1;endArrow=none;exitX=0;exitY=0.16;entryX=1;entryY=0.27;dashed=0;startSize=16;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2280" y="603" />
+              <mxPoint x="2280" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repository" value="&lt;div style=&quot;text-align:center&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;TeacherRepository&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ getById(id: int): Teacher&lt;br&gt;+ getAll(): List&amp;lt;Teacher&amp;gt;&lt;br&gt;+ get_k_n_short_list(k: int, n: int): List&amp;lt;ShortTeacher&amp;gt;&lt;br&gt;+ add(teacher: Teacher): int&lt;br&gt;+ replaceById(id: int, teacher: Teacher): boolean&lt;br&gt;+ deleteById(id: int): boolean&lt;br&gt;+ get_count(): int" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;">
+          <mxGeometry as="geometry" x="2480" y="85" width="760" height="315" />
+        </mxCell>
+        <mxCell id="file-implements-repository" edge="1" parent="1" source="file" target="repository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;strokeColor=#444444;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;dashPattern=6 4;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="serializer" value="&lt;div style=&quot;text-align:center&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;TeacherSerializer&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ readAll(): List&amp;lt;Teacher&amp;gt;&lt;br&gt;+ writeAll(teachers: List&amp;lt;Teacher&amp;gt;): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;">
+          <mxGeometry as="geometry" x="2480" y="1235" width="760" height="160" />
+        </mxCell>
+        <mxCell id="json-serializer" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherJsonSerializer&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- file: Path&lt;br&gt;- gson: Gson&lt;hr&gt;+ TeacherJsonSerializer(file: Path)&lt;br&gt;+ readAll(): List&amp;lt;Teacher&amp;gt;&lt;br&gt;+ writeAll(teachers: List&amp;lt;Teacher&amp;gt;): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;">
+          <mxGeometry as="geometry" x="2200" y="1555" width="620" height="230" />
+        </mxCell>
+        <mxCell id="yaml-serializer" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherYamlSerializer&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- file: Path&lt;br&gt;&lt;u&gt;- LOAD_SETTINGS: LoadSettings&lt;br&gt;- DUMP_SETTINGS: DumpSettings&lt;/u&gt;&lt;hr&gt;+ TeacherYamlSerializer(file: Path)&lt;br&gt;+ readAll(): List&amp;lt;Teacher&amp;gt;&lt;br&gt;+ writeAll(teachers: List&amp;lt;Teacher&amp;gt;): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;">
+          <mxGeometry as="geometry" x="2940" y="1555" width="620" height="230" />
+        </mxCell>
+        <mxCell id="file-delegates-to-serializer" edge="1" parent="1" source="file" target="serializer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=2;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=0;startSize=16;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="json-implements-serializer" edge="1" parent="1" source="json-serializer" target="serializer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;strokeColor=#444444;strokeWidth=2;exitX=0.72;exitY=0;entryX=0.22;entryY=1;dashPattern=6 4;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yaml-implements-serializer" edge="1" parent="1" source="yaml-serializer" target="serializer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=14;strokeColor=#444444;strokeWidth=2;exitX=0.28;exitY=0;entryX=0.83;entryY=1;dashPattern=6 4;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="diagram-heading" vertex="1" parent="1" value="&lt;b&gt;Пункт 3 · Текущая версия&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#202020;spacing=0;fillColor=none;strokeColor=none;">
+          <mxGeometry x="60" y="16" width="2900" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="teacher-classes-inheritance" name="Пункт 3 по ТЗ · Наследование">
+    <mxGraphModel dx="3660" dy="1925" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3660" pageHeight="1925" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="teacher" value="" vertex="1" parent="1" style="group;">
+          <mxGeometry x="60" y="425" width="1100" height="1262" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-title" value="Teacher" vertex="1" parent="teacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;fillColor=#EDE8FC;align=center;fontStyle=1;fontSize=23;">
+          <mxGeometry x="0" y="0" width="1100" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes" value="" vertex="1" parent="teacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="52" width="1100" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-added-9" value="- id: int {readOnly}" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="62" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-0" value="- lastName: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="88" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-1" value="- firstName: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="114" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-2" value="- patronymic: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="140" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-3" value="- birthDate: LocalDate" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="166" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-4" value="- academicDegree: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="192" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-5" value="- administrativePosition: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="218" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-6" value="- experienceYears: int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="244" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-7" value="- phone: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="270" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-attributes-8" value="- email: String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="296" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations" value="" vertex="1" parent="teacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="332" width="1100" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-0" value="+ Teacher(lastName: String, firstName: String, patronymic: String, birthDate: LocalDate, academicDegree: String," vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="342" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-1" value="administrativePosition: String, experienceYears: int, phone: String, email: String)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="368" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-2" value="+ Teacher(line: String)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="394" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-3" value="+ Teacher(json: JsonObject)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="420" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-31" value="~ Teacher(id: int, teacher: Teacher)" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="446" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-32" value="+ getId(): int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="472" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-33" value="+ toJson(): JsonObject" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="498" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-4" value="+ getLastName(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="524" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-5" value="+ setLastName(lastName: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="550" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-6" value="+ getFirstName(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="576" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-7" value="+ setFirstName(firstName: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="602" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-8" value="+ getPatronymic(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="628" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-9" value="+ setPatronymic(patronymic: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="654" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-10" value="+ getBirthDate(): LocalDate" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="680" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-11" value="+ setBirthDate(birthDate: LocalDate): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="706" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-12" value="+ getAcademicDegree(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="732" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-13" value="+ setAcademicDegree(academicDegree: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="758" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-14" value="+ getAdministrativePosition(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="784" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-15" value="+ setAdministrativePosition(administrativePosition: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="810" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-16" value="+ getExperienceYears(): int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="836" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-17" value="+ setExperienceYears(experienceYears: int): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="862" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-18" value="+ getPhone(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="888" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-19" value="+ setPhone(phone: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="914" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-20" value="+ getEmail(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="940" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-21" value="+ setEmail(email: String): void" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="966" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-22" value="&lt;u&gt;+ isValidName(value: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="992" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-23" value="&lt;u&gt;+ isValidBirthDate(birthDate: LocalDate): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1018" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-24" value="&lt;u&gt;+ isValidText(value: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1044" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-25" value="&lt;u&gt;+ isValidExperienceYears(experienceYears: int, birthDate: LocalDate): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1070" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-26" value="&lt;u&gt;+ isValidPhone(phone: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1096" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-27" value="&lt;u&gt;+ isValidEmail(email: String): boolean&lt;/u&gt;" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1122" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-28" value="+ toFullString(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1148" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-29" value="+ toShortString(): String" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1174" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-30" value="+ equals(obj: Object): boolean" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1200" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-operations-added-34" value="+ hashCode(): int" vertex="1" parent="teacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="1226" width="1072" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher" value="" vertex="1" parent="1" style="group;">
+          <mxGeometry x="1410" y="955" width="720" height="326" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-title" value="ShortTeacher" vertex="1" parent="shortteacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;fillColor=#EDE8FC;align=center;fontStyle=1;fontSize=23;">
+          <mxGeometry x="0" y="0" width="720" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes" value="" vertex="1" parent="shortteacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="52" width="720" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes-added-2" value="- id: int {readOnly}" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="62" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes-0" value="# name: String {readOnly}" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="88" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-attributes-1" value="# phone: String {readOnly}" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="114" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations" value="" vertex="1" parent="shortteacher" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="150" width="720" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-0" value="+ ShortTeacher(name: String, phone: String)" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="160" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-added-4" value="+ ShortTeacher(id: int, name: String, phone: String)" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="186" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-added-5" value="+ getId(): int" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="212" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-1" value="+ getName(): String" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="238" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-2" value="+ getPhone(): String" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="264" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="shortteacher-operations-3" value="+ toShortString(): String" vertex="1" parent="shortteacher" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="290" width="692" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper" value="" vertex="1" parent="1" style="group;">
+          <mxGeometry x="620" y="125" width="850" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-title" value="Mapper" vertex="1" parent="mapper" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;fillColor=#EDE8FC;align=center;fontStyle=1;fontSize=23;">
+          <mxGeometry x="0" y="0" width="850" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-attributes" value="" vertex="1" parent="mapper" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="52" width="850" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-operations" value="" vertex="1" parent="mapper" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;fontFamily=Arial;fontSize=18;">
+          <mxGeometry x="0" y="88" width="850" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-operations-1" value="+ toShortTeacher(teacher: Teacher): ShortTeacher" vertex="1" parent="mapper" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="111.0" width="822" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-operations-2" value="&lt;u&gt;# createShortName(teacher: Teacher): String&lt;/u&gt;" vertex="1" parent="mapper" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="14" y="137.0" width="822" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mapper-uses-teacher" edge="1" parent="1" source="mapper" target="teacher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 4;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;startArrow=none;exitX=0.25;exitY=1;entryX=0.65;entryY=0;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="832.5" y="375" />
+              <mxPoint x="775.0" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="teacher-uses-mapper" edge="1" parent="1" source="teacher" target="mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 4;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.15;entryX=0.8;entryY=1;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="594.8" />
+              <mxPoint x="1240" y="375" />
+              <mxPoint x="1300.0" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mapper-creates-short" edge="1" parent="1" source="mapper" target="shortteacher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 4;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;startArrow=none;exitX=1;exitY=0.6;entryX=0.5;entryY=0;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="236.60000000000002" />
+              <mxPoint x="1720" y="895" />
+              <mxPoint x="1770.0" y="895" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="file" value="&lt;div style=&quot;text-align:center&quot;&gt;«abstract»&lt;br&gt;&lt;b&gt;&lt;i&gt;Teacher_rep_file&lt;/i&gt;&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- file: Path&lt;br&gt;- mapper: Mapper&lt;br&gt;- teachers: List&amp;lt;Teacher&amp;gt;&lt;br&gt;- lastId: int&lt;hr&gt;# Teacher_rep_file(file: Path)&lt;br&gt;+ readAll(): void&lt;br&gt;+ writeAll(): void&lt;br&gt;+ getById(id: int): Teacher&lt;br&gt;+ get_k_n_short_list(k: int, n: int): List&amp;lt;ShortTeacher&amp;gt;&lt;br&gt;+ sortByLastName(): void&lt;br&gt;+ add(teacher: Teacher): int&lt;br&gt;+ replaceById(id: int, teacher: Teacher): boolean&lt;br&gt;+ deleteById(id: int): boolean&lt;br&gt;+ get_count(): int&lt;br&gt;- findIndex(id: int): int&lt;br&gt;&lt;i&gt;# readTeachers(reader: Reader): List&amp;lt;Teacher&amp;gt;&lt;br&gt;# serializeTeachers(teachers: List&amp;lt;Teacher&amp;gt;): String&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;" vertex="1" parent="1">
+          <mxGeometry x="2480" y="515" width="760" height="550" as="geometry" />
+        </mxCell>
+        <mxCell id="json" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Teacher_rep_json&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- gson: Gson&lt;hr&gt;+ Teacher_rep_json(file: Path)&lt;br&gt;# readTeachers(reader: Reader): List&amp;lt;Teacher&amp;gt;&lt;br&gt;# serializeTeachers(teachers: List&amp;lt;Teacher&amp;gt;): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;" vertex="1" parent="1">
+          <mxGeometry x="2200" y="1235" width="620" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="yaml" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Teacher_rep_yaml&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;u&gt;- LOAD_SETTINGS: LoadSettings&lt;br&gt;- DUMP_SETTINGS: DumpSettings&lt;/u&gt;&lt;hr&gt;+ Teacher_rep_yaml(file: Path)&lt;br&gt;# readTeachers(reader: Reader): List&amp;lt;Teacher&amp;gt;&lt;br&gt;# serializeTeachers(teachers: List&amp;lt;Teacher&amp;gt;): String&lt;br&gt;- readTeacher(record: Object): Teacher" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fontFamily=Arial;fontSize=18;strokeColor=#9673A6;fillColor=#F3EFFF;fontColor=#202020;" vertex="1" parent="1">
+          <mxGeometry x="2940" y="1235" width="620" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="json-inherits" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.75;exitY=0;entryX=0.25;entryY=1;entryPerimeter=0;strokeColor=#444444;strokeWidth=2;dashed=0;startArrow=none;" edge="1" parent="1" source="json" target="file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yaml-inherits" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.25;exitY=0;entryX=0.75;entryY=1;entryPerimeter=0;strokeColor=#444444;strokeWidth=2;dashed=0;startArrow=none;" edge="1" parent="1" source="yaml" target="file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repository-teachers" edge="1" parent="1" source="file" target="teacher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=2;endArrow=open;endFill=0;exitX=0;exitY=0.84;entryX=1;entryY=0.8;dashed=0;startArrow=none;endSize=12;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2170" y="977" />
+              <mxPoint x="2170" y="1435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repository-teachers-count" value="0..*" vertex="1" connectable="0" parent="repository-teachers" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#202020;">
+          <mxGeometry x="0.9" y="16" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repository-mapper" edge="1" parent="1" source="file" target="mapper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=2;startArrow=diamond;startFill=1;endArrow=none;exitX=0;exitY=0.16;entryX=1;entryY=0.27;dashed=0;startSize=16;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2280" y="603" />
+              <mxPoint x="2280" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="diagram-heading" vertex="1" parent="1" value="&lt;b&gt;Пункт 3 по ТЗ · Наследование&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#202020;spacing=0;fillColor=none;strokeColor=none;">
+          <mxGeometry x="60" y="16" width="2900" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
