@@ -21,7 +21,17 @@ public class TeacherListView {
                     .append(Web.escape(teacher.getPhone()))
                     .append("</td><td><a target=\"teacherWindow\" rel=\"opener\" href=\"/edit?id=")
                     .append(teacher.getId())
-                    .append("\">Редактировать</a></td></tr>");
+                    .append("\">Редактировать</a>")
+                    .append(
+                            "<form class=\"inline\" method=\"post\" action=\"/delete\""
+                                    + " onsubmit=\"return confirm('Удалить преподавателя?')\">")
+                    .append("<input type=\"hidden\" name=\"id\" value=\"")
+                    .append(teacher.getId())
+                    .append("\">")
+                    .append("<input type=\"hidden\" name=\"page\" value=\"")
+                    .append(page)
+                    .append("\">")
+                    .append("<button type=\"submit\">Удалить</button></form></td></tr>");
         }
         html.append("</tbody></table><nav>");
         if (page > 1) {

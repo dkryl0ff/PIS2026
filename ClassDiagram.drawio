@@ -353,8 +353,8 @@
         <mxCell id="webapp" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;WebApp&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ main(args): void&lt;br&gt;- createRepository(storage): TeacherRepository" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="40" y="40" width="320" height="92" />
         </mxCell>
-        <mxCell id="main" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;MainController&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: ObservableTeacherRepository&lt;br&gt;- view: TeacherListView&lt;hr&gt;+ handle(exchange): void&lt;br&gt;- showList(exchange, query): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
-          <mxGeometry as="geometry" x="460" y="40" width="360" height="134" />
+        <mxCell id="main" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;MainController&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: ObservableTeacherRepository&lt;br&gt;- view: TeacherListView&lt;hr&gt;+ handle(exchange): void&lt;br&gt;- showList(exchange, query): void&lt;br&gt;- delete(exchange): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
+          <mxGeometry as="geometry" x="460" y="40" width="360" height="155" />
         </mxCell>
         <mxCell id="listview" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherListView&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ render(teachers, page, pages): String" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="1000" y="40" width="440" height="71" />

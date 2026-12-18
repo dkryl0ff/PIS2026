@@ -41,6 +41,11 @@ public class MainController implements HttpHandler {
                 return;
             }
             if (!"GET".equals(exchange.getRequestMethod())) {
+                if ("POST".equals(exchange.getRequestMethod())
+                        && "/delete".equals(exchange.getRequestURI().getPath())) {
+                    delete(exchange);
+                    return;
+                }
                 Web.send(exchange, 405, Web.page("Ошибка", "<p>Метод не поддерживается</p>"));
                 return;
             }
@@ -71,5 +76,16 @@ public class MainController implements HttpHandler {
                 exchange,
                 200,
                 view.render(repository.get_k_n_short_list(page, PAGE_SIZE), page, pages));
+    }
+
+    private void delete(HttpExchange exchange) throws IOException {
+        Map<String, String> values = Web.form(exchange);
+        int id = Integer.parseInt(values.getOrDefault("id", "0"));
+        int page = Math.max(1, Integer.parseInt(values.getOrDefault("page", "1")));
+        if (!repository.deleteById(id)) {
+            Web.send(exchange, 404, Web.page("Ошибка", "<p>Преподаватель не найден</p>"));
+            return;
+        }
+        Web.redirect(exchange, "/?page=" + page);
     }
 }

@@ -44,6 +44,7 @@ public class Web {
         a, button { margin-right: 10px; }
         nav { margin: 16px 0; }
                 form label { display: block; margin: 12px 0; }
+                form.inline { display: inline; }
                 input { display: block; padding: 6px; width: min(100%%, 380px); }
                 .error { color: #a00000; }
         </style></head><body>%s</body></html>
@@ -78,6 +79,11 @@ public class Web {
                 }
                 </script>
                 """);
+    }
+
+    public static void redirect(HttpExchange exchange, String location) throws IOException {
+        exchange.getResponseHeaders().set("Location", location);
+        exchange.sendResponseHeaders(303, -1);
     }
 
     public static void send(HttpExchange exchange, int status, String html) throws IOException {
