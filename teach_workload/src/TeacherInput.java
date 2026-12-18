@@ -1,8 +1,17 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.HashMap;
 import java.util.Map;
 
 public class TeacherInput {
+    public static Map<String, String> fromTeacher(Teacher teacher) {
+        Map<String, String> values = new HashMap<>();
+        for (var entry : teacher.toJson().entrySet()) {
+            values.put(entry.getKey(), entry.getValue().getAsString());
+        }
+        return values;
+    }
+
     public static Teacher toTeacher(Map<String, String> values) {
         LocalDate birthDate;
         int experience;

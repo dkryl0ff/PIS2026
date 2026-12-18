@@ -7,7 +7,7 @@ public class TeacherListView {
                         """
                                 <h1>Преподаватели</h1>
                         <a target="teacherWindow" rel="opener" href="/add">Добавить преподавателя</a>
-                                <table><thead><tr><th>ID</th><th>ФИО</th><th>Телефон</th></tr></thead><tbody>
+                                <table><thead><tr><th>ID</th><th>ФИО</th><th>Телефон</th><th>Действия</th></tr></thead><tbody>
                         """);
         for (ShortTeacher teacher : teachers) {
             html.append("<tr><td>")
@@ -19,7 +19,9 @@ public class TeacherListView {
                     .append(Web.escape(teacher.getName()))
                     .append("</a></td><td>")
                     .append(Web.escape(teacher.getPhone()))
-                    .append("</td></tr>");
+                    .append("</td><td><a target=\"teacherWindow\" rel=\"opener\" href=\"/edit?id=")
+                    .append(teacher.getId())
+                    .append("\">Редактировать</a></td></tr>");
         }
         html.append("</tbody></table><nav>");
         if (page > 1) {

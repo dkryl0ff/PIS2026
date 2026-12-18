@@ -374,8 +374,14 @@
         <mxCell id="addview" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;AddTeacherView&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ render(values, error): String" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="460" y="620" width="320" height="71" />
         </mxCell>
-        <mxCell id="input" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherInput&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ toTeacher(values): Teacher" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
-          <mxGeometry as="geometry" x="1510" y="330" width="320" height="71" />
+        <mxCell id="input" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherInput&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ toTeacher(values): Teacher&lt;br&gt;+ fromTeacher(teacher): Map" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
+          <mxGeometry as="geometry" x="1510" y="330" width="320" height="92" />
+        </mxCell>
+        <mxCell id="edit" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;EditTeacherController&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: TeacherRepository&lt;br&gt;- view: EditTeacherView&lt;hr&gt;+ show(exchange, id): void&lt;br&gt;+ save(exchange, id): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
+          <mxGeometry as="geometry" x="1000" y="330" width="360" height="134" />
+        </mxCell>
+        <mxCell id="editview" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;EditTeacherView&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ render(id, values, error): String" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
+          <mxGeometry as="geometry" x="1000" y="620" width="320" height="71" />
         </mxCell>
         <mxCell id="observable" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;ObservableTeacherRepository&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: TeacherRepository&lt;br&gt;- observers: List&amp;lt;TeacherObserver&amp;gt;&lt;hr&gt;+ addObserver(observer): void&lt;br&gt;+ removeObserver(observer): void&lt;br&gt;+ getById(id): Teacher&lt;br&gt;+ add(teacher): int&lt;br&gt;+ replaceById(id, teacher): boolean&lt;br&gt;+ deleteById(id): boolean&lt;br&gt;+ get_count(): int&lt;br&gt;+ getAll(): List&amp;lt;Teacher&amp;gt;&lt;br&gt;+ get_k_n_short_list(k, n): List&amp;lt;ShortTeacher&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="40" y="950" width="400" height="281" />
@@ -459,6 +465,18 @@
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="rel20" source="add" target="addview" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel21" source="main" target="edit" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel22" source="edit" target="repository" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;endArrow=open;endFill=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel23" source="edit" target="input" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel24" source="edit" target="editview" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;startArrow=diamond;startFill=1;endArrow=none;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>

@@ -28,6 +28,18 @@ public class MainController implements HttpHandler {
                 }
                 return;
             }
+            if ("/edit".equals(exchange.getRequestURI().getPath())) {
+                EditTeacherController controller = new EditTeacherController(repository);
+                int id = Integer.parseInt(query.getOrDefault("id", "0"));
+                if ("GET".equals(exchange.getRequestMethod())) {
+                    controller.show(exchange, id);
+                } else if ("POST".equals(exchange.getRequestMethod())) {
+                    controller.save(exchange, id);
+                } else {
+                    Web.send(exchange, 405, Web.page("Ошибка", "<p>Метод не поддерживается</p>"));
+                }
+                return;
+            }
             if (!"GET".equals(exchange.getRequestMethod())) {
                 Web.send(exchange, 405, Web.page("Ошибка", "<p>Метод не поддерживается</p>"));
                 return;
