@@ -1,0 +1,34 @@
+import java.util.List;
+
+public class TeacherListView {
+    public String render(List<ShortTeacher> teachers, int page, int pages) {
+        StringBuilder html =
+                new StringBuilder(
+                        """
+                        <h1>Преподаватели</h1>
+                        <table><thead><tr><th>ID</th><th>ФИО</th><th>Телефон</th></tr></thead><tbody>
+                        """);
+        for (ShortTeacher teacher : teachers) {
+            html.append("<tr><td>")
+                    .append(teacher.getId())
+                    .append("</td><td>")
+                    .append("<a target=\"teacherWindow\" href=\"/teacher?id=")
+                    .append(teacher.getId())
+                    .append("\">")
+                    .append(Web.escape(teacher.getName()))
+                    .append("</a></td><td>")
+                    .append(Web.escape(teacher.getPhone()))
+                    .append("</td></tr>");
+        }
+        html.append("</tbody></table><nav>");
+        if (page > 1) {
+            html.append("<a href=\"/?page=").append(page - 1).append("\">Назад</a>");
+        }
+        html.append("Страница ").append(page).append(" из ").append(pages).append(" ");
+        if (page < pages) {
+            html.append("<a href=\"/?page=").append(page + 1).append("\">Далее</a>");
+        }
+        html.append("</nav>");
+        return Web.page("Преподаватели", html.toString());
+    }
+}

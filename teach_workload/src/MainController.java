@@ -1,0 +1,52 @@
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+
+import java.io.IOException;
+import java.util.Map;
+
+public class MainController implements HttpHandler {
+    private static final int PAGE_SIZE = 5;
+    private final ObservableTeacherRepository repository;
+    private final TeacherListView view = new TeacherListView();
+
+    public MainController(ObservableTeacherRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public void handle(HttpExchange exchange) throws IOException {
+        try {
+            Map<String, String> query = Web.parameters(exchange.getRequestURI().getRawQuery());
+            if (!"GET".equals(exchange.getRequestMethod())) {
+                Web.send(exchange, 405, Web.page("Ошибка", "<p>Метод не поддерживается</p>"));
+                return;
+            }
+            switch (exchange.getRequestURI().getPath()) {
+                case "/" -> showList(exchange, query);
+                case "/teacher" ->
+                        new TeacherDetailsController(repository)
+                                .show(exchange, Integer.parseInt(query.getOrDefault("id", "0")));
+                default ->
+                        Web.send(exchange, 404, Web.page("Ошибка", "<p>Страница не найдена</p>"));
+            }
+        } catch (IllegalArgumentException exception) {
+            Web.send(
+                    exchange,
+                    400,
+                    Web.page("Ошибка", "<p>" + Web.escape(exception.getMessage()) + "</p>"));
+        } catch (RuntimeException exception) {
+            Web.send(exchange, 500, Web.page("Ошибка", "<p>Ошибка работы с репозиторием</p>"));
+        } finally {
+            exchange.close();
+        }
+    }
+
+    private void showList(HttpExchange exchange, Map<String, String> query) throws IOException {
+        int pages = Math.max(1, (int) Math.ceil(repository.get_count() / (double) PAGE_SIZE));
+        int page = Math.max(1, Math.min(pages, Integer.parseInt(query.getOrDefault("page", "1"))));
+        Web.send(
+                exchange,
+                200,
+                view.render(repository.get_k_n_short_list(page, PAGE_SIZE), page, pages));
+    }
+}
