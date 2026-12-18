@@ -70,22 +70,41 @@ public class MainController implements HttpHandler {
     }
 
     private void showList(HttpExchange exchange, Map<String, String> query) throws IOException {
-        int pages = Math.max(1, (int) Math.ceil(repository.get_count() / (double) PAGE_SIZE));
+        Integer minYears = minYears(query);
+        TeacherRepositoryDecorator decorator = new TeacherRepositoryDecorator(repository);
+        if (minYears != null) {
+            decorator.setFilter(teacher -> teacher.getExperienceYears() >= minYears);
+        }
+        int pages = Math.max(1, (int) Math.ceil(decorator.get_count() / (double) PAGE_SIZE));
         int page = Math.max(1, Math.min(pages, Integer.parseInt(query.getOrDefault("page", "1"))));
         Web.send(
                 exchange,
                 200,
-                view.render(repository.get_k_n_short_list(page, PAGE_SIZE), page, pages));
+                view.render(decorator.get_k_n_short_list(page, PAGE_SIZE), page, pages, minYears));
     }
 
     private void delete(HttpExchange exchange) throws IOException {
         Map<String, String> values = Web.form(exchange);
         int id = Integer.parseInt(values.getOrDefault("id", "0"));
         int page = Math.max(1, Integer.parseInt(values.getOrDefault("page", "1")));
+        Integer minYears = minYears(values);
         if (!repository.deleteById(id)) {
             Web.send(exchange, 404, Web.page("Ошибка", "<p>Преподаватель не найден</p>"));
             return;
         }
-        Web.redirect(exchange, "/?page=" + page);
+        Web.redirect(
+                exchange, "/?page=" + page + (minYears == null ? "" : "&minYears=" + minYears));
+    }
+
+    private Integer minYears(Map<String, String> values) {
+        String text = values.getOrDefault("minYears", "");
+        if (text.isBlank()) {
+            return null;
+        }
+        int years = Integer.parseInt(text);
+        if (years < 0) {
+            throw new IllegalArgumentException("Стаж должен быть неотрицательным");
+        }
+        return years;
     }
 }

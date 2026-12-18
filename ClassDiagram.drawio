@@ -356,7 +356,7 @@
         <mxCell id="main" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;MainController&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: ObservableTeacherRepository&lt;br&gt;- view: TeacherListView&lt;hr&gt;+ handle(exchange): void&lt;br&gt;- showList(exchange, query): void&lt;br&gt;- delete(exchange): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="460" y="40" width="360" height="155" />
         </mxCell>
-        <mxCell id="listview" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherListView&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ render(teachers, page, pages): String" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
+        <mxCell id="listview" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherListView&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ render(teachers, page, pages, minYears): String" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="1000" y="40" width="440" height="71" />
         </mxCell>
         <mxCell id="web" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Web&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;+ escape(value): String&lt;br&gt;+ parameters(text): Map&lt;br&gt;+ page(title, body): String&lt;br&gt;+ send(exchange, status, html): void&lt;br&gt;+ form(exchange): Map&lt;br&gt;+ saved(): String" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
@@ -400,6 +400,9 @@
         </mxCell>
         <mxCell id="adapter" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherDbAdapter&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: Teacher_rep_DB" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
           <mxGeometry as="geometry" x="1010" y="1420" width="320" height="71" />
+        </mxCell>
+        <mxCell id="decorator" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;TeacherRepositoryDecorator&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- repository: TeacherRepository&lt;br&gt;- filter: Predicate&amp;lt;Teacher&amp;gt;&lt;br&gt;- comparator: Comparator&amp;lt;Teacher&amp;gt;&lt;hr&gt;+ setFilter(filter): void&lt;br&gt;+ setComparator(comparator): void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Arial;fontSize=14;fillColor=#F3EFFF;strokeColor=#9673A6;fontColor=#202020;">
+          <mxGeometry as="geometry" x="40" y="1420" width="400" height="155" />
         </mxCell>
         <mxCell id="rel0" source="webapp" target="main" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;dashed=1;endArrow=open;endFill=0;">
           <mxGeometry as="geometry" relative="1" />
@@ -474,6 +477,15 @@
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="rel24" source="edit" target="formview" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel25" source="main" target="decorator" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel26" source="decorator" target="repository" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;dashed=1;endArrow=block;endFill=0;endSize=12;exitX=1;exitY=0.25;entryX=0;entryY=0.25;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rel27" source="decorator" target="repository" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#444444;strokeWidth=1.5;html=1;endArrow=open;endFill=0;exitX=1;exitY=0.65;entryX=0;entryY=0.65;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>
