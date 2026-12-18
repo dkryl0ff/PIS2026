@@ -1,12 +1,12 @@
 import java.util.Map;
 
-public class EditTeacherView {
-    public String render(int id, Map<String, String> values, String error) {
-        StringBuilder html = new StringBuilder("<h1>Редактирование преподавателя</h1>");
+public class TeacherFormView {
+    public String render(String title, String action, Map<String, String> values, String error) {
+        StringBuilder html = new StringBuilder("<h1>" + Web.escape(title) + "</h1>");
         if (error != null) {
             html.append("<p class=\"error\">").append(Web.escape(error)).append("</p>");
         }
-        html.append("<form method=\"post\" action=\"/edit?id=").append(id).append("\">");
+        html.append("<form method=\"post\" action=\"").append(Web.escape(action)).append("\">");
         html.append(field(values, "last_name", "Фамилия", "text", true));
         html.append(field(values, "first_name", "Имя", "text", true));
         html.append(field(values, "patronymic", "Отчество", "text", true));
@@ -19,7 +19,7 @@ public class EditTeacherView {
         html.append("<button type=\"submit\">Сохранить</button>")
                 .append("<button type=\"button\" onclick=\"window.close()\">Отмена</button></form>")
                 .append(Web.refreshParent());
-        return Web.page("Редактирование", html.toString());
+        return Web.page(title, html.toString());
     }
 
     private String field(

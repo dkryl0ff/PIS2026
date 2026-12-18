@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class EditTeacherController {
     private final TeacherRepository repository;
-    private final EditTeacherView view = new EditTeacherView();
+    private final TeacherFormView view = new TeacherFormView();
 
     public EditTeacherController(TeacherRepository repository) {
         this.repository = repository;
@@ -17,7 +17,7 @@ public class EditTeacherController {
             Web.send(exchange, 404, Web.page("Ошибка", "<p>Преподаватель не найден</p>"));
             return;
         }
-        Web.send(exchange, 200, view.render(id, TeacherInput.fromTeacher(teacher), null));
+        Web.send(exchange, 200, render(id, TeacherInput.fromTeacher(teacher), null));
     }
 
     public void save(HttpExchange exchange, int id) throws IOException {
@@ -26,14 +26,14 @@ public class EditTeacherController {
         try {
             teacher = TeacherInput.toTeacher(values);
         } catch (IllegalArgumentException exception) {
-            Web.send(exchange, 400, view.render(id, values, exception.getMessage()));
+            Web.send(exchange, 400, render(id, values, exception.getMessage()));
             return;
         }
         boolean updated;
         try {
             updated = repository.replaceById(id, teacher);
         } catch (RuntimeException exception) {
-            Web.send(exchange, 500, view.render(id, values, "Не удалось сохранить запись"));
+            Web.send(exchange, 500, render(id, values, "Не удалось сохранить запись"));
             return;
         }
         if (!updated) {
@@ -41,5 +41,9 @@ public class EditTeacherController {
             return;
         }
         Web.send(exchange, 200, Web.saved());
+    }
+
+    private String render(int id, Map<String, String> values, String error) {
+        return view.render("Редактирование преподавателя", "/edit?id=" + id, values, error);
     }
 }
