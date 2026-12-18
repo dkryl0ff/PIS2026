@@ -43,9 +43,41 @@ public class Web {
         th { background: #eee; }
         a, button { margin-right: 10px; }
         nav { margin: 16px 0; }
+                form label { display: block; margin: 12px 0; }
+                input { display: block; padding: 6px; width: min(100%%, 380px); }
+                .error { color: #a00000; }
         </style></head><body>%s</body></html>
         """
                 .formatted(escape(title), body);
+    }
+
+    public static Map<String, String> form(HttpExchange exchange) throws IOException {
+        return parameters(
+                new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+    }
+
+    public static String refreshParent() {
+        return """
+        <script>
+        window.addEventListener('pagehide', () => {
+            if (window.opener && !window.opener.closed) window.opener.location.reload();
+        });
+        </script>
+        """;
+    }
+
+    public static String saved() {
+        return page(
+                "Сохранено",
+                """
+                <p>Запись сохранена</p><a href="/">К списку</a>
+                <script>
+                if (window.opener && !window.opener.closed) {
+                    window.opener.location.reload();
+                    window.close();
+                }
+                </script>
+                """);
     }
 
     public static void send(HttpExchange exchange, int status, String html) throws IOException {

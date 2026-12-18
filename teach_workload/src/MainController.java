@@ -17,6 +17,17 @@ public class MainController implements HttpHandler {
     public void handle(HttpExchange exchange) throws IOException {
         try {
             Map<String, String> query = Web.parameters(exchange.getRequestURI().getRawQuery());
+            if ("/add".equals(exchange.getRequestURI().getPath())) {
+                AddTeacherController controller = new AddTeacherController(repository);
+                if ("GET".equals(exchange.getRequestMethod())) {
+                    controller.show(exchange);
+                } else if ("POST".equals(exchange.getRequestMethod())) {
+                    controller.save(exchange);
+                } else {
+                    Web.send(exchange, 405, Web.page("Ошибка", "<p>Метод не поддерживается</p>"));
+                }
+                return;
+            }
             if (!"GET".equals(exchange.getRequestMethod())) {
                 Web.send(exchange, 405, Web.page("Ошибка", "<p>Метод не поддерживается</p>"));
                 return;

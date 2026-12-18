@@ -5,8 +5,9 @@ public class TeacherListView {
         StringBuilder html =
                 new StringBuilder(
                         """
-                        <h1>Преподаватели</h1>
-                        <table><thead><tr><th>ID</th><th>ФИО</th><th>Телефон</th></tr></thead><tbody>
+                                <h1>Преподаватели</h1>
+                        <a target="teacherWindow" rel="opener" href="/add">Добавить преподавателя</a>
+                                <table><thead><tr><th>ID</th><th>ФИО</th><th>Телефон</th></tr></thead><tbody>
                         """);
         for (ShortTeacher teacher : teachers) {
             html.append("<tr><td>")
